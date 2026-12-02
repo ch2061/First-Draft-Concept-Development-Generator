@@ -1,1 +1,598 @@
-file:///C:/Users/Chloe/Downloads/index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Generator | V.01</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f2ec;
+    color: #283a31;
+    font: 16px/1.6 Arial, sans-serif;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 36px 24px 80px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #c8cec5;
+    padding-bottom: 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font: normal clamp(38px, 7vw, 65px)/1.1 Georgia, serif;
+    margin: 48px 0 16px;
+}
+
+h2 {
+    font: normal 27px Georgia, serif;
+}
+
+p {
+    color: #56645b;
+}
+
+section {
+    margin-top: 28px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #d9ddd4;
+    border-radius: 6px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b8c2b7;
+    border-radius: 4px;
+    font: inherit;
+    background: #fafaf7;
+    color: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #344b40;
+    border-radius: 4px;
+    padding: 11px 17px;
+    background: #344b40;
+    color: white;
+    margin: 12px 6px 0 0;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #a28a56;
+    outline-offset: 3px;
+}
+
+.theme {
+    background: white;
+    color: #344b40;
+}
+
+.theme[aria-pressed=true] {
+    background: #344b40;
+    color: white;
+}
+
+.small {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.result {
+    border-top: 1px solid #d9ddd4;
+    padding: 18px 0;
+}
+
+.result h3 {
+    font: normal 24px Georgia, serif;
+    margin: 8px 0;
+}
+
+.muted {
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #56645b;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <strong>CONCEPT / GENERATOR</strong>
+    <span>V.01 — EXPERIMENTAL</span>
+</header>
+
+<h1>From research<br>to concept.</h1>
+
+<p>
+    A research-led tool for exploring connections,
+    questioning assumptions and developing your own
+    design direction.
+</p>
+
+<!-- STAGE 1: RESEARCH INPUT -->
+
+<section>
+    <span class="small">01 / Input</span>
+    <h2>Understand your project</h2>
+
+    <form id="researchForm">
+
+        <label for="project">Project title</label>
+        <input
+            id="project"
+            required
+            placeholder="e.g. Community youth centre"
+            maxlength="150"
+        >
+
+        <label for="research">Research findings</label>
+        <textarea
+            id="research"
+            required
+            placeholder="Describe your users, site, challenges and research findings."
+        ></textarea>
+
+        <label for="keywords">
+            Additional themes (optional)
+        </label>
+
+        <input
+            id="keywords"
+            placeholder="e.g. belonging, thresholds, independence"
+        >
+
+        <button type="submit">
+            Identify themes →
+        </button>
+
+        <button
+            type="button"
+            id="example"
+            class="theme"
+        >
+            Load example
+        </button>
+
+    </form>
+</section>
+
+<!-- STAGE 2: RESEARCH INTERPRETATION -->
+
+<section id="themeSection" hidden>
+
+    <span class="small">02 / Interpret</span>
+    <h2>Choose your themes</h2>
+
+    <p>
+        Select at least two themes that you want
+        to explore together. Add your own if the
+        suggested themes miss something important.
+    </p>
+
+    <div id="themes"></div>
+
+    <form id="addForm">
+
+        <label for="custom">Add a theme</label>
+
+        <input
+            id="custom"
+            maxlength="80"
+            required
+        >
+
+        <button type="submit" class="theme">
+            Add theme
+        </button>
+
+    </form>
+
+    <p id="count" aria-live="polite"></p>
+
+    <button id="generate" disabled>
+        Explore connections →
+    </button>
+
+</section>
+
+<!-- STAGE 3: CONCEPTUAL EXPLORATION -->
+
+<section id="output" hidden>
+
+    <span class="small">03 / Explore</span>
+
+    <h2>Potential conceptual directions</h2>
+
+    <p>
+        Use these prompts as starting points,
+        not finished design solutions.
+    </p>
+
+    <div id="results" aria-live="polite"></div>
+
+    <label for="notes">
+        Your own interpretation and next steps
+    </label>
+
+    <textarea
+        id="notes"
+        placeholder="What connections interest you? What will you test?"
+    ></textarea>
+
+    <button id="export">
+        Save exploration (.txt)
+    </button>
+
+</section>
+
+<footer>
+    Prototype V.01 · Keyword matching and rule-based
+    prompts · No AI or external data processing ·
+    Inputs remain in this browser session.
+</footer>
+
+</main>
+
+<script>
+
+// THEME RECOGNITION DICTIONARY
+
+const $ = id => document.getElementById(id);
+
+const dictionary = {
+
+    'Social connection':
+        /community|social|belonging|loneliness|isolation|connection/i,
+
+    'Accessibility':
+        /accessib|disab|inclusive|barrier|mobility/i,
+
+    'Wellbeing':
+        /wellbeing|well-being|mental health|stress|anxiety|calm/i,
+
+    'Independence':
+        /independen|autonomy|choice|privacy/i,
+
+    'Learning':
+        /learn|education|skill|opportunit/i,
+
+    'Safety':
+        /safe|security|safeguard|crime/i,
+
+    'Movement':
+        /movement|circulation|journey|wayfinding|route/i,
+
+    'Identity':
+        /identity|heritage|culture|local character/i,
+
+    'Adaptability':
+        /flexib|adapt|multi-purpose|change/i,
+
+    'Nature':
+        /nature|biophil|landscape|outdoor|daylight/i,
+
+    'Geographical inequality':
+        /rural|urban|geograph|depriv|funding|inequal/i,
+
+    'Sensory experience':
+        /sensory|acoustic|noise|lighting|texture/i
+};
+
+let themes = [];
+let selected = new Set();
+let prompts = [];
+
+function invalidate() {
+    $('output').hidden = true;
+    prompts = [];
+}
+
+// ADD AND SELECT THEMES
+
+function addTheme(t) {
+
+    t = t.trim();
+
+    if (
+        t &&
+        !themes.some(
+            x => x.toLowerCase() === t.toLowerCase()
+        )
+    ) {
+        themes.push(t);
+        selected.add(t);
+    }
+}
+
+function renderThemes() {
+
+    $('themes').replaceChildren();
+
+    themes.forEach(t => {
+
+        const b = document.createElement('button');
+
+        b.type = 'button';
+        b.className = 'theme';
+        b.textContent = t;
+
+        b.setAttribute(
+            'aria-pressed',
+            selected.has(t)
+        );
+
+        b.onclick = () => {
+
+            selected.has(t)
+                ? selected.delete(t)
+                : selected.add(t);
+
+            invalidate();
+            renderThemes();
+        };
+
+        $('themes').append(b);
+    });
+
+    $('count').textContent =
+        selected.size + ' themes selected';
+
+    $('generate').disabled = selected.size < 2;
+}
+
+// ANALYSE RESEARCH INPUT
+
+$('researchForm').onsubmit = e => {
+
+    e.preventDefault();
+
+    themes = [];
+    selected.clear();
+
+    invalidate();
+
+    const research = $('research').value;
+
+    for (
+        const [theme, pattern]
+        of Object.entries(dictionary)
+    ) {
+        if (pattern.test(research)) {
+            addTheme(theme);
+        }
+    }
+
+    $('keywords').value
+        .split(/[,;\n]+/)
+        .forEach(addTheme);
+
+    renderThemes();
+
+    $('themeSection').hidden = false;
+
+    $('themeSection').scrollIntoView({
+        behavior: 'smooth'
+    });
+};
+
+// CUSTOM THEMES
+
+$('addForm').onsubmit = e => {
+
+    e.preventDefault();
+
+    addTheme($('custom').value);
+
+    $('custom').value = '';
+
+    invalidate();
+    renderThemes();
+};
+
+['project', 'research', 'keywords'].forEach(id => {
+
+    $(id).addEventListener('input', () => {
+
+        $('themeSection').hidden = true;
+
+        invalidate();
+    });
+});
+
+// EXAMPLE PROJECT
+
+$('example').onclick = () => {
+
+    $('project').value = 'Youth centre';
+
+    $('research').value =
+        'Young people in rural and urban communities ' +
+        'experience different barriers to opportunities. ' +
+        'The project explores social isolation, wellbeing, ' +
+        'independence, safety and access to learning.';
+
+    $('keywords').value = 'Thresholds, exchange';
+
+    $('themeSection').hidden = true;
+
+    invalidate();
+};
+
+// CONCEPT GENERATION
+
+$('generate').onclick = () => {
+
+    const a = [...selected];
+
+    if (a.length < 2) return;
+
+    const project = $('project').value.trim();
+
+    prompts = [
+
+        {
+            title: 'Connection',
+
+            question:
+                `How could ${a[0].toLowerCase()} and ${a[1].toLowerCase()} reinforce one another in ${project}?`,
+
+            task:
+                'Sketch three alternative spatial relationships. Compare how each supports both themes.'
+        },
+
+        {
+            title: 'Contrast',
+
+            question:
+                `Where might ${a[0].toLowerCase()} conflict with ${a[a.length - 1].toLowerCase()}?`,
+
+            task:
+                'Map competing user needs and explore thresholds or transitions that could respond to them.'
+        },
+
+        {
+            title: 'Experience',
+
+            question:
+                `How could a user experience ${a[1].toLowerCase()} differently throughout their journey?`,
+
+            task:
+                'Draw two contrasting user journeys and identify moments of change.'
+        },
+
+        {
+            title: 'Synthesis',
+
+            question:
+                `What spatial principle could connect ${a.map(x => x.toLowerCase()).join(', ')}?`,
+
+            task:
+                'Develop three abstract diagrams without committing to a final layout. Annotate the research behind each.'
+        }
+    ];
+
+    $('results').replaceChildren();
+
+    prompts.forEach((p, i) => {
+
+        const div = document.createElement('article');
+
+        div.className = 'result';
+
+        const n = document.createElement('span');
+        n.className = 'small';
+        n.textContent = 'Direction 0' + (i + 1);
+
+        const h = document.createElement('h3');
+        h.textContent = p.title;
+
+        const q = document.createElement('p');
+        q.textContent = p.question;
+
+        const t = document.createElement('p');
+        t.textContent = 'Experiment: ' + p.task;
+
+        div.append(n, h, q, t);
+
+        $('results').append(div);
+    });
+
+    $('output').hidden = false;
+
+    $('output').scrollIntoView({
+        behavior: 'smooth'
+    });
+};
+
+// EXPORT RESULTS
+
+$('export').onclick = () => {
+
+    const content = [
+
+        'CONCEPT GENERATOR — V.01',
+
+        $('project').value,
+
+        'Research: ' + $('research').value,
+
+        'Selected themes: ' + [...selected].join(', '),
+
+        ...prompts.map(
+            p => p.title + '\n' +
+            p.question + '\nExperiment: ' + p.task
+        ),
+
+        'Designer notes: ' + $('notes').value
+
+    ].join('\n\n');
+
+    const url = URL.createObjectURL(
+        new Blob([content], {
+            type: 'text/plain'
+        })
+    );
+
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'concept-exploration.txt';
+    link.click();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+    );
+};
+
+</script>
+</body>
+</html>
